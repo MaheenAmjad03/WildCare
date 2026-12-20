@@ -56,5 +56,20 @@ public abstract class Animal {
     public abstract String getDietType();
     public abstract String getCareRequirements();
     public abstract void setNaturalHabitat(String naturalHabitat);
+    public void display(){
+        System.out.print(
+                "ID: " + getAnimalId() + "\n"
+                + "common name: " + getCommonName() + "\n"
+                + "Scientific name: " + getScientificName() + "\n"
+                + "Age: " + getAge() + "\n"
+                + "Gender: " + getGender() + "\n"
+                + "Weight: " + getWeight() + "\n"
+                + "Blood Group: " + getBloodGroup() + "\n"
+                + "Conservation Status: " + getConservationStatus() + "\n"
+                + "Natural Habitat: " + getNaturalHabitat() + "\n"
+                + "Rescue Location: " + getRescueLocation() + "\n"
+                + "---------------------------------------"
+        );
+    }
 
 }
