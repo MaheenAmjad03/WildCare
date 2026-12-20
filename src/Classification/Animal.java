@@ -11,7 +11,6 @@ public abstract class Animal {
     private String bloodGroup;
     private String imagePath;
     private String conservationStatus;
-    protected String naturalHabitat;
     private String rescueLocation;
 
     public Animal(
@@ -50,12 +49,13 @@ public abstract class Animal {
     public double getWeight(){return weight;}
     public String getBloodGroup(){return bloodGroup;}
     public String getConservationStatus(){return conservationStatus;}
-    public String getNaturalHabitat(){return naturalHabitat;}
     public String getRescueLocation(){return rescueLocation;}
+
+    protected void setImagePath(String imagePath){this.imagePath = imagePath;}
 
     public abstract String getDietType();
     public abstract String getCareRequirements();
-    public abstract void setNaturalHabitat(String naturalHabitat);
+    public abstract String getNaturalHabitat();
     public void display(){
         System.out.print(
                 "ID: " + getAnimalId() + "\n"
@@ -66,7 +66,6 @@ public abstract class Animal {
                 + "Weight: " + getWeight() + "\n"
                 + "Blood Group: " + getBloodGroup() + "\n"
                 + "Conservation Status: " + getConservationStatus() + "\n"
-                + "Natural Habitat: " + getNaturalHabitat() + "\n"
                 + "Rescue Location: " + getRescueLocation() + "\n"
                 + "---------------------------------------"
         );
