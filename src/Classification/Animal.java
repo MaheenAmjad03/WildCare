@@ -1,6 +1,6 @@
 package Classification;
 
-public class Animal {
+public abstract class Animal {
 
     private String animalId;
     private String commonName;
@@ -11,7 +11,7 @@ public class Animal {
     private String bloodGroup;
     private String imagePath;
     private String conservationStatus;
-    private String naturalHabitat;
+    protected String naturalHabitat;
     private String rescueLocation;
 
     public Animal(
@@ -38,8 +38,8 @@ public class Animal {
     public void setAge(int age){this.age = age;}
     public void setGender(char gender){this.gender = gender;}
     public void setWeight(double weight){this.weight = weight;}
-    public void setBloodGroup(String bloodGroup){this.bloodGroup = bloodGroup}
-    public void setConservationStatus(String conservationStatus){this.conservationStatus = conservationStatus}
+    public void setBloodGroup(String bloodGroup){this.bloodGroup = bloodGroup;}
+    public void setConservationStatus(String conservationStatus){this.conservationStatus = conservationStatus;}
     public void setRescueLocation(String rescueLocation){this.rescueLocation = rescueLocation;}
 
     public String getAnimalId(){return animalId;}
@@ -50,6 +50,11 @@ public class Animal {
     public double getWeight(){return weight;}
     public String getBloodGroup(){return bloodGroup;}
     public String getConservationStatus(){return conservationStatus;}
+    public String getNaturalHabitat(){return naturalHabitat;}
     public String getRescueLocation(){return rescueLocation;}
+
+    public abstract String getDietType();
+    public abstract String getCareRequirements();
+    public abstract void setNaturalHabitat(String naturalHabitat);
 
 }
