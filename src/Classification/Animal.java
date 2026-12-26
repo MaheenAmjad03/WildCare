@@ -1,5 +1,9 @@
 package Classification;
 
+import Dignosis.Diagnosis;
+
+import java.util.ArrayList;
+
 public abstract class Animal {
 
     private String animalId;
@@ -14,6 +18,7 @@ public abstract class Animal {
     private String rescueLocation;
     private String careRequirement;
     private String naturalHabitat;
+    private ArrayList<Diagnosis> diagnoses = new ArrayList<>();
 
     public Animal(
             String animalId,
@@ -65,6 +70,8 @@ public abstract class Animal {
     protected void setImagePath(String imagePath){this.imagePath = imagePath;}
 
     public abstract String getClassification();
+
+    public void addDiagnosis(Diagnosis diagnosis){diagnoses.add(diagnosis);}
 
     public void display(){
         System.out.print(
