@@ -1,4 +1,4 @@
-package Dignosis;
+package Medical;
 
 import Classification.Animal;
 
