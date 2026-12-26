@@ -1,7 +1,6 @@
 package Classification;
 
-import Medical.Diagnosis;
-import Medical.Vital;
+import Dignosis.Diagnosis;
 
 import java.util.ArrayList;
 
@@ -20,7 +19,6 @@ public abstract class Animal {
     private String careRequirement;
     private String naturalHabitat;
     private ArrayList<Diagnosis> diagnoses = new ArrayList<>();
-    private ArrayList<Vital> vitals = new ArrayList<>();
 
     public Animal(
             String animalId,
@@ -75,19 +73,19 @@ public abstract class Animal {
 
     public void addDiagnosis(Diagnosis diagnosis){diagnoses.add(diagnosis);}
 
-    public void recordVitals(
-            double bodyTemperature,
-            double pulseRate,
-            double respiratoryRate,
-            double bloodPressure,
-            String hydrationStatus
-    ){
-        vitals.add(new Vital(
-                bodyTemperature,
-                pulseRate,
-                respiratoryRate,
-                bloodPressure,
-                hydrationStatus
-        ));
+    public void display(){
+        System.out.print(
+                "ID: " + getAnimalId() + "\n"
+                + "common name: " + getCommonName() + "\n"
+                + "Scientific name: " + getScientificName() + "\n"
+                + "Age: " + getAge() + "\n"
+                + "Gender: " + getGender() + "\n"
+                + "Weight: " + getWeight() + "\n"
+                + "Blood Group: " + getBloodGroup() + "\n"
+                + "Conservation Status: " + getConservationStatus() + "\n"
+                + "Rescue Location: " + getRescueLocation() + "\n"
+                + "---------------------------------------"
+        );
     }
+
 }
