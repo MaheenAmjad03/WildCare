@@ -1,13 +1,12 @@
 package Classification;
 
-public class Mammals extends Animal{
-
-    private static int mammalCount = 0;
+public class Mammal extends Animal{
 
     private boolean hasFur;
     private boolean isNocturnal;
 
-    public Mammals(
+    public Mammal(
+            String animalId,
             String commonName,
             String scientificName,
             int age, char gender,
@@ -20,9 +19,8 @@ public class Mammals extends Animal{
             boolean hasFur,
             boolean isNocturnal
     ){
-        mammalCount++;
         super(
-                "MAM-" + mammalCount,
+                animalId,
                 commonName,
                 scientificName,
                 age,

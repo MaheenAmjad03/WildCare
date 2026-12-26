@@ -1,15 +1,14 @@
 package Classification;
 
-public class Aves extends Animal{
-
-    private static int avesCount = 0;
+public class Ave extends Animal{
 
     private boolean hasFeathers;
     private boolean canFly;
     private double wingSpan;
     private String beakType;
 
-    public Aves(
+    public Ave(
+            String animalId,
             String commonName,
             String scientificName,
             int age, char gender,
@@ -24,9 +23,8 @@ public class Aves extends Animal{
             double wingSpan,
             String beakType
     ){
-        avesCount++;
         super(
-                "AVE-" + avesCount,
+                animalId,
                 commonName,
                 scientificName,
                 age,
