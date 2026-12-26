@@ -2,11 +2,12 @@ package Classification;
 
 public class Mammals extends Animal{
 
+    private static int mammalCount = 0;
+
     private boolean hasFur;
     private boolean isNocturnal;
 
     public Mammals(
-            String animalId,
             String commonName,
             String scientificName,
             int age, char gender,
@@ -14,11 +15,14 @@ public class Mammals extends Animal{
             String bloodGroup,
             String conservationStatus,
             String rescueLocation,
+            String careRequirement,
+            String naturalHabitat,
             boolean hasFur,
             boolean isNocturnal
     ){
+        mammalCount++;
         super(
-                animalId,
+                "MAM-" + mammalCount,
                 commonName,
                 scientificName,
                 age,
@@ -26,25 +30,21 @@ public class Mammals extends Animal{
                 weight,
                 bloodGroup,
                 conservationStatus,
-                rescueLocation
+                rescueLocation,
+                careRequirement,
+                naturalHabitat
         );
         this.hasFur = hasFur;
         this.isNocturnal = isNocturnal;
     }
 
-    @Override
-    public String getDietType(){
-        return "Species-dependent mammalian diet";
-    }
+    public void changeHasFur(boolean hasFur){this.hasFur = hasFur;}
+    public void changeIsNocturnal(boolean isNocturnal){this.isNocturnal = isNocturnal;}
+
+    public boolean getHasFur(){return hasFur;}
+    public boolean getIsNocturnal(){return isNocturnal;}
 
     @Override
-    public String getCareRequirements(){
-        return "Species-dependent mammalian care";
-    }
-
-    @Override
-    public String getNaturalHabitat(){
-        return "Terrestrial or aquatic";
-    }
+    public String getClassification(){return "Mammal";}
 
 }
