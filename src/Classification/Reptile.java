@@ -9,7 +9,7 @@ public class Reptile extends Animal{
             String animalId,
             String commonName,
             String scientificName,
-            int age, char gender,
+            String age, char gender,
             double weight,
             String bloodGroup,
             String conservationStatus,

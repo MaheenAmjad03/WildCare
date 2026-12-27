@@ -1,0 +1,11 @@
+Abbreviation,FullForm,Description
+NE,Not Evaluated,The species has not yet been assessed.
+DD,Data Deficient,There is insufficient information to assess extinction risk.
+LC,Least Concern,The species has a very low current risk of extinction.
+NT,Near Threatened,The species may qualify as threatened in the near future.
+VU,Vulnerable,High risk of extinction in the wild.
+EN,Endangered,Very high risk of extinction in the wild.
+CR,Critically Endangered,Extremely high risk of extinction in the wild.
+EW,Extinct in the Wild,Survives only in captivity or outside its historical range.
+EX,Extinct,No known living individuals remain.
+DOM.,Domestic,Domesticated or pets.

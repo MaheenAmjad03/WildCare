@@ -1,0 +1,2 @@
+Class,ID,CommonName,ScientificName,Age,Gender,weight,BloodGroup,conservationStatus,RescueLocation,CareRequirements,naturalHabitat
+Mammal,MAM-190,Dog,Canis lupus familiaris,sub-adult,M,40,A+,LC,Western America,Needs to be vaccinated,

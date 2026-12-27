@@ -9,14 +9,17 @@ public class Vital {
     private final double bodyTemperature;
     private final double pulseRate;
     private final double respiratoryRate;
-    private final double bloodPressure;
+    private final double BPSystolic;
+    private final double BPDiastolic;
     private final String hydrationStatus;
+    private final String vitalStatus;
 
     public Vital(
             double bodyTemperature,
             double pulseRate,
             double respiratoryRate,
-            double bloodPressure,
+            double BPSystolic,
+            double BPDiastolic,
             String hydrationStatus
     ){
         date = LocalDate.now();
@@ -24,8 +27,14 @@ public class Vital {
         this.bodyTemperature = bodyTemperature;
         this.pulseRate = pulseRate;
         this.respiratoryRate = respiratoryRate;
-        this.bloodPressure = bloodPressure;
+        this.BPSystolic = BPSystolic;
+        this.BPDiastolic = BPDiastolic;
         this.hydrationStatus = hydrationStatus;
+        vitalStatus = setVitalStatus();
+    }
+
+    public String setVitalStatus(){
+        return null;
     }
 
     public LocalDate getDate(){return date;}
@@ -33,6 +42,8 @@ public class Vital {
     public double getBodyTemperature(){return bodyTemperature;}
     public double getPulseRate(){return pulseRate;}
     public double getRespiratoryRate(){return respiratoryRate;}
-    public double getBloodPressure(){return bloodPressure;}
     public String getHydrationStatus(){return hydrationStatus;}
+    public double getBPSystolic(){return BPSystolic;}
+    public double getBPDiastolic(){return BPDiastolic;}
+    public String getVitalStatus(){return vitalStatus;}
 }
