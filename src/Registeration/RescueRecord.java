@@ -12,6 +12,8 @@ public class RescueRecord {
         animals.add(animal);
     }
 
+    public static ArrayList<Animal> getAnimalsList(){return animals;}
+
     public static boolean dischargeAnimal(String animalId){
         for(Animal a: animals){
             if(a.getAnimalId().equals(animalId)) animals.remove(a);
