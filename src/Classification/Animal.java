@@ -3,9 +3,12 @@ package Classification;
 import Medical.Diagnosis;
 import Medical.Vital;
 
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 
-public abstract class Animal {
+public abstract class Animal implements Serializable{
 
     private String animalId;
     private String commonName;
@@ -66,10 +69,22 @@ public abstract class Animal {
     public String getRescueLocation(){return rescueLocation;}
     public String getCareRequirement(){return careRequirement;}
     public String getNaturalHabitat(){return naturalHabitat;}
+    public ArrayList<Diagnosis> getDiagnoses() {return diagnoses;}
+
+    public ArrayList<Vital> getVitals() {return vitals;}
 
     public abstract String getClassification();
 
-    public void addDiagnosis(Diagnosis diagnosis){diagnoses.add(diagnosis);}
+    public void addDiagnosis(String condition){
+        diagnoses.add(new Diagnosis(condition));
+    }
+
+    public Diagnosis getDiagnose(String condition){
+        for(Diagnosis diagnose : diagnoses){
+            if (diagnose.getCondition().equals(condition)) return diagnose;
+        }
+        return null;
+    }
 
     public void recordVital(
             double bodyTemperature,
@@ -77,7 +92,8 @@ public abstract class Animal {
             double respiratoryRate,
             String hydrationStatus,
             double BPSystolic,
-            double BPDiastolic
+            double BPDiastolic,
+            String conditionStatus
     ){
         vitals.add(new Vital(
                 bodyTemperature,
@@ -85,7 +101,8 @@ public abstract class Animal {
                 respiratoryRate,
                 BPSystolic,
                 BPDiastolic,
-                hydrationStatus
+                hydrationStatus,
+                conditionStatus
         ));
     }
 

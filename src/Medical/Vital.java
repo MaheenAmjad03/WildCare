@@ -1,9 +1,10 @@
 package Medical;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-public class Vital {
+public class Vital implements Serializable {
     private final LocalDate date;
     private final LocalTime time;
     private final double bodyTemperature;
@@ -12,7 +13,7 @@ public class Vital {
     private final double BPSystolic;
     private final double BPDiastolic;
     private final String hydrationStatus;
-    private final String vitalStatus;
+    private final String conditionStatus;
 
     public Vital(
             double bodyTemperature,
@@ -20,7 +21,8 @@ public class Vital {
             double respiratoryRate,
             double BPSystolic,
             double BPDiastolic,
-            String hydrationStatus
+            String hydrationStatus,
+            String conditionStatus
     ){
         date = LocalDate.now();
         time = LocalTime.now();
@@ -30,11 +32,7 @@ public class Vital {
         this.BPSystolic = BPSystolic;
         this.BPDiastolic = BPDiastolic;
         this.hydrationStatus = hydrationStatus;
-        vitalStatus = setVitalStatus();
-    }
-
-    public String setVitalStatus(){
-        return null;
+        this.conditionStatus = conditionStatus;
     }
 
     public LocalDate getDate(){return date;}
@@ -45,5 +43,5 @@ public class Vital {
     public String getHydrationStatus(){return hydrationStatus;}
     public double getBPSystolic(){return BPSystolic;}
     public double getBPDiastolic(){return BPDiastolic;}
-    public String getVitalStatus(){return vitalStatus;}
+    public String getConditionStatus(){return conditionStatus;}
 }

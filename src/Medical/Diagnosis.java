@@ -2,26 +2,23 @@ package Medical;
 
 import Classification.Animal;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 
-public class Diagnosis {
-    private Animal animal;
+public class Diagnosis implements Serializable {
     private final LocalDate diagnosisDate;
     private final LocalTime diagnosisTime;
     private final String condition;
     private ArrayList<String> symptoms = new ArrayList<>();
 
-    public Diagnosis(Animal animal, String condition){
-        this.animal = animal;
+    public Diagnosis(String condition){
         diagnosisDate = LocalDate.now();
         diagnosisTime = LocalTime.now();
         this.condition = condition;
-        animal.addDiagnosis(this);
     }
 
-    public Animal getAnimal(){return animal;}
     public LocalDate getDiagnosisDate(){return diagnosisDate;}
     public LocalTime getDiagnosisTime(){return diagnosisTime;}
     public String getCondition(){return condition;}
