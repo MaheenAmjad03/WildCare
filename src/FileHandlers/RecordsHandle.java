@@ -7,22 +7,15 @@ import java.io.*;
 import java.util.ArrayList;
 
 public class RecordsHandle {
-    private static BufferedReader reader;
     private static String header;
 
-    public static void initializeReader(){
-        try{
-            reader = new BufferedReader(new FileReader(
-                    "src/Files/AnimalRecords.csv"
-            ));
+    public static void load(){
+        try(
+                BufferedReader reader = new BufferedReader(new FileReader(
+                        "src/Files/Test/testData.csv"
+                ));
+                ){
             header = reader.readLine();
-        }catch (IOException e){
-            e.printStackTrace();
-        }
-    }
-
-    public static void loadAllData(){
-        try{
             Animal animal = null;
             String line;
             while((line = reader.readLine()) != null){
@@ -43,12 +36,11 @@ public class RecordsHandle {
                         animal = (Amphibian) stream.readObject();
                         break;
                 }
+                stream.close();
                 RescueRecord.addAnimal(animal);
                 file.delete();
             }
-        }catch (IOException e){
-            e.printStackTrace();
-        }catch (ClassNotFoundException e){
+        }catch (IOException | ClassNotFoundException e){
             e.printStackTrace();
         }
     }
@@ -56,7 +48,7 @@ public class RecordsHandle {
     public static void saveAllData(){
         try(
                 BufferedWriter writer = new BufferedWriter(new FileWriter(
-                        "src/Files/AnimalRecords.csv"
+                        "src/Files/Test/testData.csv"
                 ))
         ){
 
@@ -73,17 +65,9 @@ public class RecordsHandle {
                 stream.writeObject(animal);
                 writer.write(line);
                 writer.newLine();
+                stream.close();
             }
-            writer.close();
 
-        }catch (IOException e){
-            e.printStackTrace();
-        }
-    }
-
-    public static void closeReader(){
-        try{
-            reader.close();
         }catch (IOException e){
             e.printStackTrace();
         }

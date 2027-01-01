@@ -16,8 +16,7 @@ public class RescueRecord {
 
     public static boolean dischargeAnimal(String animalId){
         for(Animal a: animals){
-            if(a.getAnimalId().equals(animalId)) animals.remove(a);
-            return true;
+            if(a.getAnimalId().equals(animalId)){ animals.remove(a); return true;}
         }
         return false;
     }

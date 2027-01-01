@@ -3,186 +3,78 @@ package FileHandlers;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Set;
 
 public class AmphibiansHandle {
-    private static BufferedReader namesReader;
-    private static BufferedReader ageReader;
+    private static HashMap<String, String> names = new HashMap<>();
+    private static HashMap<String, String> age = new HashMap<>();
 
-    public static void initializeReader(){
-        try{
-            namesReader = new BufferedReader(new FileReader(
-                    "src/Files/Amphibians/AmphibiansName.csv"
-            ));
-            ageReader = new BufferedReader(new FileReader(
-                    "src/File/Amphibians/AmphibiansAge.csv"
-            ));
-        }catch (IOException e){
-            e.printStackTrace();
-        }
-    }
+    public static void loadLines(){
+        try(
+                BufferedReader namesReader = new BufferedReader(new FileReader(
+                        "src/Files/Amphibians/AmphibiansName.csv"
+                ));
+                BufferedReader ageReader = new BufferedReader(new FileReader(
+                        "src/Files/Amphibians/AmphibiansAge.csv"
+                ));
+        ){
 
-    public static void closeReader(){
-        try{
-            namesReader.close();
-            ageReader.close();
-        }catch (IOException e){
-            e.printStackTrace();
-        }
-    }
-
-    public static ArrayList<String> getCommonNames(){
-        ArrayList<String> commonNames = new ArrayList<>();
-
-        try{
-            namesReader.readLine();
             String line;
+            namesReader.readLine();
+            ageReader.readLine();
             while((line = namesReader.readLine()) != null){
-                String[] data = line.split(",");
-                commonNames.add(data[0]);
+                int index = line.indexOf(",");
+                String key = line.substring(0, index);
+                index++;
+                String value = line.substring(index);
+                names.put(key, value);
             }
-            namesReader.mark(0);
-            namesReader.reset();
+
+            while((line = ageReader.readLine()) != null){
+                String[] data = line.split(",");
+                age.put(data[0], data[1]);
+            }
         }catch (IOException e){
             e.printStackTrace();
         }
-        return commonNames;
+    }
+
+    public static Set<String> getCommonNames(){
+        return names.keySet();
     }
 
     public static String getScientificName(String name){
-        String scientificName = "";
-        try{
-            namesReader.readLine();
-            String line;
-            while((line = namesReader.readLine()) != null){
-                String[] data = line.split(",");
-                if(data[0].equals(name)){
-                    scientificName = data[1];
-                    break;
-                }
-            }
-            namesReader.mark(0);
-            namesReader.reset();
-        }catch (IOException e){
-            e.printStackTrace();
-        }
-        return scientificName;
+        String[] data = names.get(name).split(",");
+        return data[0];
     }
 
     public static String getConservationStatus(String name){
-        String conservationStatus = "";
-        try{
-            namesReader.readLine();
-            String line;
-            while((line = namesReader.readLine()) != null){
-                String[] data = line.split(",");
-                if(data[0].equals(name)){
-                    conservationStatus = data[2];
-                    break;
-                }
-            }
-            namesReader.mark(0);
-            namesReader.reset();
-        }catch (IOException e){
-            e.printStackTrace();
-        }
-        return conservationStatus;
+        String[] data = names.get(name).split(",");
+        return data[1];
     }
 
     public static String getNaturalHabitat(String name){
-        String naturalHabitat = "";
-        try{
-            namesReader.readLine();
-            String line;
-            while((line = namesReader.readLine()) != null){
-                String[] data = line.split(",");
-                if(data[0].equals(name)){
-                    naturalHabitat = data[3];
-                    break;
-                }
-            }
-            namesReader.mark(0);
-            namesReader.reset();
-        }catch (IOException e){
-            e.printStackTrace();
-        }
-        return naturalHabitat;
+        String[] data = names.get(name).split(",");
+        return data[2];
     }
 
     public static String getCareRequirement(String name){
-        String careReq = "";
-        try{
-            namesReader.readLine();
-            String line;
-            while((line = namesReader.readLine()) != null){
-                String[] data = line.split(",");
-                if(data[0].equals(name)){
-                    careReq = data[4];
-                    break;
-                }
-            }
-            namesReader.mark(0);
-            namesReader.reset();
-        }catch (IOException e){
-            e.printStackTrace();
-        }
-        return careReq;
+        String[] data = names.get(name).split(",");
+        return data[3];
     }
 
     public static String getSkinType(String name){
-        String skin = "";
-        try{
-            namesReader.readLine();
-            String line;
-            while((line = namesReader.readLine()) != null){
-                String[] data = line.split(",");
-                if(data[0].equals(name)){
-                    skin = data[5];
-                    break;
-                }
-            }
-            namesReader.mark(0);
-            namesReader.reset();
-        }catch (IOException e){
-            e.printStackTrace();
-        }
-        return skin;
+        String[] data = names.get(name).split(",");
+        return data[4];
     }
 
     public static boolean getRequiresMoistEnv(String name){
-        boolean moist = false;
-        try{
-            namesReader.readLine();
-            String line;
-            while((line = namesReader.readLine()) != null){
-                String[] data = line.split(",");
-                if(data[0].equals(name)){
-                    if(data[6].equals("true")) moist = true;
-                    break;
-                }
-            }
-            namesReader.mark(0);
-            namesReader.reset();
-        }catch (IOException e){
-            e.printStackTrace();
-        }
-        return moist;
+        String[] data = names.get(name).split(",");
+        return Boolean.valueOf(data[5]);
     }
 
-    public static ArrayList<String> getAgeList(){
-        ArrayList<String> age = new ArrayList<>();
-        try{
-            ageReader.readLine();
-            String line;
-            while((line = ageReader.readLine()) != null){
-                String[] data = line.split(",");
-                age.add(data[0] + " (" + data[1] + ")");
-            }
-            ageReader.mark(0);
-            ageReader.reset();
-        }catch (IOException e){
-            e.printStackTrace();
-        }
+    public static HashMap<String, String> getAgeList(){
         return age;
     }
 }
